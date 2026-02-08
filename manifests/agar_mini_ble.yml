@@ -1,0 +1,23 @@
+manifest:
+  remotes:
+    - name: ydkb
+      url-base: https://github.com/openkbd
+    - name: yangdigi
+      url-base: https://github.com/yangdigi
+    # Additional modules containing boards/shields/custom code can be listed here as well
+    # See https://docs.zephyrproject.org/3.2.0/develop/west/manifest.html#projects
+  projects:
+    - name: zmk-yangdigi
+      remote: yangdigi
+      revision: main
+      import: app/west.yml
+      repo-path: zmk
+    - name: agar-mini-ble
+      remote: ydkb
+      revision: main
+      repo-path: zmk-config-agar-mini-ble
+    - name: zmk-keyboards-klink
+      remote: yangdigi
+      revision: main
+  self:
+    path: config

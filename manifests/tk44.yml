@@ -1,0 +1,22 @@
+manifest:
+  remotes:
+    - name: zmk
+      url-base: https://github.com/zmkfirmware
+    - name: krautcat
+      url-base: https://github.com/krautcat
+  projects:
+    - name: zmk-upstream
+      remote: zmk
+      revision: main
+      import: app/west.yml
+      repo-path: zmk
+    - name: tk44
+      remote: krautcat
+      revision: main
+      repo-path: zmk-config-tk44
+    - name: zmk-keyboards-tk44
+      remote: krautcat
+      revision: main
+      repo-path: zmk-keyboards-tk44
+  self:
+    path: config

@@ -1,0 +1,36 @@
+manifest:
+  remotes:
+    - name: zmk
+      url-base: https://github.com/zmkfirmware
+    - name: ydkb
+      url-base: https://github.com/openkbd
+    - name: yangdigi
+      url-base: https://github.com/yangdigi
+    - name: krautcat
+      url-base: https://github.com/krautcat
+    # Additional modules containing boards/shields/custom code can be listed here as well
+    # See https://docs.zephyrproject.org/3.2.0/develop/west/manifest.html#projects
+  projects:
+    - name: zmk-upstream
+      remote: zmk
+      revision: main
+      import: app/west.yml
+      repo-path: zmk
+    - name: zmk-yangdigi
+      remote: yangdigi
+      revision: main
+      import: app/west.yml
+      repo-path: zmk
+    - name: agar-mini-ble
+      remote: ydkb
+      revision: main
+      repo-path: zmk-config-agar-mini-ble
+    - name: zmk-tk44
+      remote: krautcat
+      revision: main
+      repo-path: tk44-zmk-config
+    - name: zmk-keyboards-klink
+      remote: yangdigi
+      revision: main
+  self:
+    path: config
